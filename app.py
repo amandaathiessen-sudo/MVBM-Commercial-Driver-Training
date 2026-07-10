@@ -1358,6 +1358,8 @@ else:
                     current_slide_num = 0
 
                 slide = slides[current_slide_num]
+                
+                clean_html = "\n".join([line.strip() for line in slide["html"].split("\n")])
 
                 st.markdown(
                     f"""
@@ -1368,7 +1370,7 @@ else:
                         </div>
                         <h4 style='font-size:16px; font-weight:600; color:#4f46e5; margin-bottom:15px;'>{slide["subtitle"]}</h4>
                         <div style='font-size:15px; line-height:1.6; color:#1e293b;'>
-                            {slide["html"]}
+{clean_html}
 </div>
 </div>
                     """,

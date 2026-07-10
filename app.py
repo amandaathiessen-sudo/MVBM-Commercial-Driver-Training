@@ -1369,8 +1369,8 @@ else:
                         <h4 style='font-size:16px; font-weight:600; color:#4f46e5; margin-bottom:15px;'>{slide["subtitle"]}</h4>
                         <div style='font-size:15px; line-height:1.6; color:#1e293b;'>
                             {slide["html"]}
-                        </div>
-                    </div>
+</div>
+</div>
                     """,
                     unsafe_allow_html=True,
                 )

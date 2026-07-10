@@ -1595,7 +1595,7 @@ else:
                 unsafe_allow_html=True,
             )
 
-           st.markdown(
+            st.markdown(
                 f"""
                 <div class='bento-logo-card' style='padding:20px;'>
                     {render_png_logo("2026MVBM-LOGO_full white.png")}

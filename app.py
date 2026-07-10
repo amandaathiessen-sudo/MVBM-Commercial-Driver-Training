@@ -320,6 +320,12 @@ def render_svg_logo(svg_code):
     b64 = base64.b64encode(svg_code.encode("utf-8")).decode("utf-8")
     return f'<img src="data:image/svg+xml;base64,{b64}" style="max-width:100%; height:auto;" />'
 
+def render_png_logo(file_path):
+    with open(file_path, "rb") as f:
+        data = f.read()
+        b64 = base64.b64encode(data).decode("utf-8")
+    return f'<img src="data:image/png;base64,{b64}" style="max-width:100%; height:auto;" />'
+
 
 # --- INITIALIZE STATE ENGINE ---
 if "enrolled" not in st.session_state:
@@ -1201,10 +1207,7 @@ if not st.session_state.enrolled:
         st.markdown(
             f"""
             <div class='bento-logo-card'>
-                {render_svg_logo(logo_svg)}
-                <div style='color: white; font-size:14px; margin-top:15px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;'>
-                    Mountain View <br> Building Materials
-                </div>
+                {render_png_logo("2026MVBM-LOGO_full white.png")}
             </div>
             """,
             unsafe_allow_html=True,
@@ -1592,11 +1595,10 @@ else:
                 unsafe_allow_html=True,
             )
 
-            st.markdown(
+           st.markdown(
                 f"""
                 <div class='bento-logo-card' style='padding:20px;'>
-                    {render_svg_logo(logo_svg)}
-                    <span style='font-size:10px; color:#94a3b8; font-family:monospace; display:block; margin-top:10px;'>MOUNTAIN VIEW BUILDING MATERIALS</span>
+                    {render_png_logo("2026MVBM-LOGO_full white.png")}
                 </div>
                 """,
                 unsafe_allow_html=True,

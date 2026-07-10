@@ -1249,63 +1249,211 @@ else:
 
         st.markdown("<br>", unsafe_allow_html=True)
 
-        # Official certificate canvas
+      # Official certificate canvas (Responsive Mobile & Desktop)
         cert_html = f"""
-        <div class='certificate-canvas' id='compliance-certificate'>
-            <div style='background-color: #0f172a; border-radius: 16px; padding: 25px; width: 220px; margin: 0 auto 20px auto; display: flex; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);'>
+        <style>
+            /* Base Mobile-First Styles (Ultra-Compact) */
+            .cert-container {{
+                padding: 15px;
+                border: 4px double #475569;
+                border-radius: 12px;
+                text-align: center;
+                max-width: 100%;
+                margin: 0 auto;
+                background-color: #ffffff;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }}
+            .cert-logo-box {{
+                background-color: #0f172a;
+                border-radius: 8px;
+                padding: 10px;
+                width: 120px;
+                margin: 0 auto 10px auto;
+                display: flex;
+                justify-content: center;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }}
+            .cert-main-title {{
+                font-family: "Inter", sans-serif;
+                font-size: 20px;
+                font-weight: 900;
+                color: #0f172a;
+                text-transform: uppercase;
+                margin-bottom: 2px;
+            }}
+            .cert-sub-title {{
+                font-size: 10px;
+                color: #64748b;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                font-weight: 600;
+                margin-bottom: 12px;
+            }}
+            .cert-recipient-text {{
+                font-size: 12px;
+                color: #475569;
+                font-style: italic;
+                margin: 0;
+            }}
+            .cert-recipient-name {{
+                font-size: 20px;
+                font-weight: 800;
+                color: #4f46e5;
+                border-bottom: 1px solid #e2e8f0;
+                display: inline-block;
+                padding-bottom: 2px;
+                margin-bottom: 10px;
+                min-width: 200px;
+            }}
+            .cert-desc {{
+                max-width: 100%;
+                margin: 0 auto 12px auto;
+                font-size: 11px;
+                color: #334155;
+                line-height: 1.3;
+            }}
+            .cert-table-container {{
+                margin: 0 auto 15px auto;
+                max-width: 100%;
+                border-top: 1px solid #e2e8f0;
+                border-bottom: 1px solid #e2e8f0;
+                padding: 5px 0;
+            }}
+            .cert-table {{
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 11px;
+                text-align: left;
+                color: #1e293b;
+            }}
+            .cert-footer-item {{
+                font-size: 9px;
+                color: #64748b;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                display: block;
+            }}
+            .cert-footer-value {{
+                font-size: 11px;
+                font-weight: 600;
+            }}
+            .cert-key-value {{
+                font-size: 10px;
+                font-family: monospace;
+                color: #4f46e5;
+                font-weight: 600;
+            }}
+
+            /* Desktop Media Query Scaling (Kicks in automatically on wider screens) */
+            @media (min-width: 768px) {{
+                .cert-container {{
+                    padding: 40px;
+                    border-width: 10px;
+                    border-radius: 20px;
+                    max-width: 800px;
+                }}
+                .cert-logo-box {{
+                    width: 220px;
+                    padding: 20px;
+                    margin-bottom: 20px;
+                    border-radius: 16px;
+                }}
+                .cert-main-title {{
+                    font-size: 36px;
+                }}
+                .cert-sub-title {{
+                    font-size: 14px;
+                    margin-bottom: 30px;
+                }}
+                .cert-recipient-text {{
+                    font-size: 16px;
+                }}
+                .cert-recipient-name {{
+                    font-size: 28px;
+                    padding-bottom: 4px;
+                    margin-bottom: 20px;
+                    min-width: 300px;
+                }}
+                .cert-desc {{
+                    font-size: 14px;
+                    line-height: 1.6;
+                    max-width: 600px;
+                    margin-bottom: 30px;
+                }}
+                .cert-table-container {{
+                    padding: 15px 0;
+                    max-width: 500px;
+                    margin-bottom: 30px;
+                }}
+                .cert-table {{
+                    font-size: 13px;
+                }}
+                .cert-footer-item {{
+                    font-size: 11px;
+                }}
+                .cert-footer-value {{
+                    font-size: 13px;
+                }}
+                .cert-key-value {{
+                    font-size: 12px;
+                }}
+            }}
+        </style>
+
+        <div class='cert-container' id='compliance-certificate'>
+            
+            <div class='cert-logo-box'>
                 {render_png_logo("2026MVBM-LOGO_full white.png")}
             </div>
-            <div class='cert-title'>Certificate of Compliance</div>
-            <div class='cert-subtitle'>Official Carrier & Driver Safety Endorsement</div>
             
-            <p style='font-size: 16px; color: #475569; font-style: italic;'>This officially certifies that commercial driver</p>
-            <div class='cert-recipient'>{st.session_state.driver_name}</div>
+            <div class='cert-main-title'>Certificate of Compliance</div>
+            <div class='cert-sub-title'>Official Safety Endorsement</div>
             
-            <p style='max-width: 600px; margin: 10px auto; font-size: 14px; color: #334155; line-height: 1.6;'>
-                Has successfully completed rigorous safety and compliance training and assessments on commercial load securement (NSC Standard 10), pre-trip daily inspections (Schedule 1), and provincial hours of service tracking in accordance with Alberta Regulations.
+            <p class='cert-recipient-text'>This officially certifies that</p>
+            <div class='cert-recipient-name'>{st.session_state.driver_name}</div>
+            
+            <p class='cert-desc'>
+                Has successfully completed training and assessments on commercial load securement (NSC 10), pre-trip inspections (Schedule 1), and Hours of Service tracking.
             </p>
             
-            <div style='margin: 30px auto; max-width: 500px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 15px 0;'>
-                <table style='width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; color: #1e293b;'>
+            <div class='cert-table-container'>
+                <table class='cert-table'>
                     <tr style='border-bottom: 1px solid #f1f5f9;'>
-                        <th style='padding: 6px; font-weight: 600;'>Compliance Module</th>
+                        <th style='padding: 6px; font-weight: 600;'>Module</th>
                         <th style='padding: 6px; font-weight: 600; text-align: right;'>Score</th>
                         <th style='padding: 6px; font-weight: 600; text-align: right;'>Status</th>
                     </tr>
                     <tr style='border-bottom: 1px solid #f1f5f9;'>
-                        <td style='padding: 6px;'>Load Securement (NSC 10)</td>
+                        <td style='padding: 6px;'>Load Securement</td>
                         <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("load_securement", 0.0):.1f}%</td>
                         <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
                     </tr>
                     <tr style='border-bottom: 1px solid #f1f5f9;'>
-                        <td style='padding: 6px;'>Daily Inspections (Schedule 1)</td>
+                        <td style='padding: 6px;'>Daily Inspections</td>
                         <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("daily_inspections", 0.0):.1f}%</td>
                         <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
                     </tr>
                     <tr>
-                        <td style='padding: 6px;'>Hours of Service (Alberta)</td>
+                        <td style='padding: 6px;'>Hours of Service</td>
                         <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("hours_of_service", 0.0):.1f}%</td>
                         <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
                     </tr>
                 </table>
             </div>
             
-            <div style='display: flex; justify-content: space-between; align-items: center; max-width: 600px; margin: 30px auto 10px auto;'>
+            <div style='display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 600px; margin: 0 auto;'>
                 <div style='text-align: left;'>
-                    <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Audit Status</span>
-                    <strong style='font-size: 13px; color: #10b981; text-transform: uppercase;'>Certified</strong>
+                    <span class='cert-footer-item'>Status</span>
+                    <strong class='cert-footer-value' style='color: #10b981;'>CERTIFIED</strong>
                 </div>
-                <div style='text-align: center;'>
-                    <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Verification Key</span>
-                    <strong style='font-size: 11px; font-family: monospace; color: #4f46e5;'>MVBM-CERT-{st.session_state.driver_name[:4].upper() if st.session_state.driver_name else "DRIV"}-{datetime.date.today().strftime("%Y%m%d")}</strong>
+                <div style='text-align: center; padding: 0 5px;'>
+                    <span class='cert-footer-item'>Key</span>
+                    <strong class='cert-key-value'>MVBM-{st.session_state.driver_name[:4].upper() if st.session_state.driver_name else "DRIV"}-{datetime.date.today().strftime("%m%d")}</strong>
                 </div>
                 <div style='text-align: right;'>
-                    <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Issue Date</span>
-                    <strong style='font-size: 13px; color: #1e293b;'>{datetime.date.today().strftime("%B %d, %Y")}</strong>
+                    <span class='cert-footer-item'>Date</span>
+                    <strong class='cert-footer-value' style='color: #1e293b;'>{datetime.date.today().strftime("%b %d, %Y")}</strong>
                 </div>
-            </div>
-            <div style='font-size: 10px; color: #94a3b8; margin-top: 20px;'>
-                Optimized for Mobile Screenshot. Present to safety audit officers upon request.
             </div>
         </div>
         """

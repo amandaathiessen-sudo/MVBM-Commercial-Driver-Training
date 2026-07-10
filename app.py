@@ -1250,68 +1250,69 @@ else:
         st.markdown("<br>", unsafe_allow_html=True)
 
         # Official certificate canvas
-        st.markdown(
-            f"""
-            <div class='certificate-canvas' id='compliance-certificate'>
-                <div style='display: flex; justify-content: center; margin-bottom: 10px;'>
-                    {render_svg_logo(logo_svg)}
+        cert_html = f"""
+        <div class='certificate-canvas' id='compliance-certificate'>
+            <div style='background-color: #0f172a; border-radius: 16px; padding: 25px; width: 220px; margin: 0 auto 20px auto; display: flex; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);'>
+                {render_png_logo("2026MVBM-LOGO_full white.png")}
+            </div>
+            <div class='cert-title'>Certificate of Compliance</div>
+            <div class='cert-subtitle'>Official Carrier & Driver Safety Endorsement</div>
+            
+            <p style='font-size: 16px; color: #475569; font-style: italic;'>This officially certifies that commercial driver</p>
+            <div class='cert-recipient'>{st.session_state.driver_name}</div>
+            
+            <p style='max-width: 600px; margin: 10px auto; font-size: 14px; color: #334155; line-height: 1.6;'>
+                Has successfully completed rigorous safety and compliance training and assessments on commercial load securement (NSC Standard 10), pre-trip daily inspections (Schedule 1), and provincial hours of service tracking in accordance with Alberta Regulations.
+            </p>
+            
+            <div style='margin: 30px auto; max-width: 500px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 15px 0;'>
+                <table style='width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; color: #1e293b;'>
+                    <tr style='border-bottom: 1px solid #f1f5f9;'>
+                        <th style='padding: 6px; font-weight: 600;'>Compliance Module</th>
+                        <th style='padding: 6px; font-weight: 600; text-align: right;'>Score</th>
+                        <th style='padding: 6px; font-weight: 600; text-align: right;'>Status</th>
+                    </tr>
+                    <tr style='border-bottom: 1px solid #f1f5f9;'>
+                        <td style='padding: 6px;'>Load Securement (NSC 10)</td>
+                        <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("load_securement", 0.0):.1f}%</td>
+                        <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
+                    </tr>
+                    <tr style='border-bottom: 1px solid #f1f5f9;'>
+                        <td style='padding: 6px;'>Daily Inspections (Schedule 1)</td>
+                        <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("daily_inspections", 0.0):.1f}%</td>
+                        <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
+                    </tr>
+                    <tr>
+                        <td style='padding: 6px;'>Hours of Service (Alberta)</td>
+                        <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("hours_of_service", 0.0):.1f}%</td>
+                        <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div style='display: flex; justify-content: space-between; align-items: center; max-width: 600px; margin: 30px auto 10px auto;'>
+                <div style='text-align: left;'>
+                    <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Audit Status</span>
+                    <strong style='font-size: 13px; color: #10b981; text-transform: uppercase;'>Certified</strong>
                 </div>
-                <div class='cert-title'>Certificate of Compliance</div>
-                <div class='cert-subtitle'>Official Carrier & Driver Safety Endorsement</div>
-                
-                <p style='font-size: 16px; color: #475569; font-style: italic;'>This officially certifies that commercial driver</p>
-                <div class='cert-recipient'>{st.session_state.driver_name}</div>
-                
-                <p style='max-width: 600px; margin: 10px auto; font-size: 14px; color: #334155; line-height: 1.6;'>
-                    Has successfully completed rigorous safety and compliance training and assessments on commercial load securement (NSC Standard 10), pre-trip daily inspections (Schedule 1), and provincial hours of service tracking in accordance with Alberta Regulations.
-                </p>
-                
-                <div style='margin: 30px auto; max-width: 500px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 15px 0;'>
-                    <table style='width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; color: #1e293b;'>
-                        <tr style='border-bottom: 1px solid #f1f5f9;'>
-                            <th style='padding: 6px; font-weight: 600;'>Compliance Module</th>
-                            <th style='padding: 6px; font-weight: 600; text-align: right;'>Score</th>
-                            <th style='padding: 6px; font-weight: 600; text-align: right;'>Status</th>
-                        </tr>
-                        <tr style='border-bottom: 1px solid #f1f5f9;'>
-                            <td style='padding: 6px;'>Load Securement (NSC 10)</td>
-                            <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("load_securement", 0.0):.1f}%</td>
-                            <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
-                        </tr>
-                        <tr style='border-bottom: 1px solid #f1f5f9;'>
-                            <td style='padding: 6px;'>Daily Inspections (Schedule 1)</td>
-                            <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("daily_inspections", 0.0):.1f}%</td>
-                            <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
-                        </tr>
-                        <tr>
-                            <td style='padding: 6px;'>Hours of Service (Alberta)</td>
-                            <td style='padding: 6px; text-align: right; font-family: monospace;'>{st.session_state.module_grades.get("hours_of_service", 0.0):.1f}%</td>
-                            <td style='padding: 6px; text-align: right; color: #10b981; font-weight: 600;'>PASS</td>
-                        </tr>
-                    </table>
+                <div style='text-align: center;'>
+                    <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Verification Key</span>
+                    <strong style='font-size: 11px; font-family: monospace; color: #4f46e5;'>MVBM-CERT-{st.session_state.driver_name[:4].upper() if st.session_state.driver_name else "DRIV"}-{datetime.date.today().strftime("%Y%m%d")}</strong>
                 </div>
-                
-                <div style='display: flex; justify-content: space-between; align-items: center; max-width: 600px; margin: 30px auto 10px auto;'>
-                    <div style='text-align: left;'>
-                        <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Audit Status</span>
-                        <strong style='font-size: 13px; color: #10b981; text-transform: uppercase;'>Certified</strong>
-                    </div>
-                    <div style='text-align: center;'>
-                        <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Verification Key</span>
-                        <strong style='font-size: 11px; font-family: monospace; color: #4f46e5;'>MVBM-CERT-{st.session_state.driver_name[:4].upper()}-{datetime.date.today().strftime("%Y%m%d")}</strong>
-                    </div>
-                    <div style='text-align: right;'>
-                        <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Issue Date</span>
-                        <strong style='font-size: 13px; color: #1e293b;'>{datetime.date.today().strftime("%B %d, %Y")}</strong>
-                    </div>
-                </div>
-                <div style='font-size: 10px; color: #94a3b8; margin-top: 20px;'>
-                    Optimized for Mobile Screenshot. Present to safety audit officers upon request.
+                <div style='text-align: right;'>
+                    <span style='font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; display:block;'>Issue Date</span>
+                    <strong style='font-size: 13px; color: #1e293b;'>{datetime.date.today().strftime("%B %d, %Y")}</strong>
                 </div>
             </div>
-            """,
-            unsafe_allow_html=True,
-        )
+            <div style='font-size: 10px; color: #94a3b8; margin-top: 20px;'>
+                Optimized for Mobile Screenshot. Present to safety audit officers upon request.
+            </div>
+        </div>
+        """
+        
+        # Scrub leading spaces to prevent Markdown code block rendering
+        clean_cert = "\n".join([line.strip() for line in cert_html.split("\n")])
+        st.markdown(clean_cert, unsafe_allow_html=True)
 
         st.markdown("<br>", unsafe_allow_html=True)
         if st.button("Reset Session and Start Over"):

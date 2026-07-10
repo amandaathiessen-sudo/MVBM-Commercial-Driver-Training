@@ -274,6 +274,11 @@ bento_slate_css = """
     .stProgress > div > div > div > div {
         background-color: #4f46e5 !important;
     }
+    
+    /* Fix Invisible Text (System Dark Mode Override) */
+    .stRadio p, .stRadio span, .stRadio label, .stMarkdownContainer p {
+        color: #0f172a !important;
+    }
 </style>
 """
 st.markdown(bento_slate_css, unsafe_allow_html=True)

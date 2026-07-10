@@ -1443,7 +1443,7 @@ else:
 
                     # If submitted, show feedback immediately within the card layout
                     if submitted:
-                        is_correct = selected_key == q["correct"]:
+                        is_correct = selected_key == q["correct"]
                         if is_correct:
                             st.markdown(
                                 f"""
